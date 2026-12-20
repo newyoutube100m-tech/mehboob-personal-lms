@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mehboob Online Tuition | Personal LMS</title>
+<style>
+:root{--navy:#14213d;--blue:#2563eb;--green:#15803d;--bg:#f4f7fb;--ink:#1f2937;--muted:#64748b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:var(--navy);color:#fff;padding:17px 20px}header .wrap,main{max-width:1050px;margin:auto}
+header h1{font-size:1.25rem;margin:0}header p{margin:3px 0 0;color:#dbeafe;font-size:.9rem}
+main{padding:20px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}
+.tabs button,.btn{border:0;border-radius:9px;padding:10px 14px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
+.tabs button{background:#e2e8f0;color:#1e293b}.tabs button.active{background:var(--blue);color:#fff}
+.panel{display:none}.panel.active{display:block}.card{background:white;border:1px solid #e2e8f0;border-radius:14px;padding:18px;margin:12px 0;box-shadow:0 4px 14px #0f172a08}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+h2{color:var(--navy);margin:5px 0 10px}h3{margin:5px 0;color:var(--navy)}.muted{color:var(--muted);font-size:.9rem}
+label{display:block;font-weight:700;margin:9px 0 4px}input,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
+.course{border-top:4px solid var(--blue)}.lesson{padding:12px;border:1px solid #e2e8f0;border-radius:9px;margin:8px 0}
+.lesson button{margin-top:7px}.tag{font-size:.78rem;background:#eaf1ff;color:#1d4ed8;padding:4px 9px;border-radius:20px}
+.notice{background:#fff7ed;border-left:4px solid #ea580c;padding:12px;border-radius:8px}
+#message{font-weight:700;margin-top:10px;color:var(--green)}footer{text-align:center;padding:22px;color:var(--muted);font-size:.85rem}
+button:focus,input:focus{outline:3px solid #93c5fd;outline-offset:2px}
+@media(max-width:600px){main{padding:12px}.tabs button{flex:1 1 40%}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Mehboob Online Tuition — Personal LMS</h1><p>Learn • Practise • Track your learning</p></div></header>
+<main>
+<div class="card">
+ <h2>Student access</h2>
+ <p class="muted">Enter a display name to use this learning demo on this device.</p>
+ <label for="student">Student name</label><input id="student" placeholder="Enter your name" maxlength="40">
+ <button class="btn" onclick="login()">Continue</button>
+ <p id="welcome" aria-live="polite"></p>
+</div>
+<nav class="tabs" aria-label="LMS sections">
+ <button class="active" onclick="showTab('dashboard',this)">Dashboard</button>
+ <button onclick="showTab('courses',this)">Courses</button>
+ <button onclick="showTab('lessons',this)">Lessons</button>
+ <button onclick="showTab('quiz',this)">Quiz</button>
+ <button onclick="showTab('progress',this)">My Progress</button>
+</nav>
+<section id="dashboard" class="panel active">
+ <h2>Student dashboard</h2><div class="grid">
+  <div class="card"><h3>6 Subjects</h3><p>Math, Science, Islamiyat, English, Pakistan Studies and Social Studies.</p></div>
+  <div class="card"><h3>Learning resources</h3><p>Short lesson notes and practice activities.</p></div>
+  <div class="card"><h3>Progress tracker</h3><p id="dash-progress">Completed lessons: 0</p></div>
+ </div>
+ <div class="notice"><b>Learning tip:</b> Study one topic, attempt its practice question, then review your progress.</div>
+</section>
+<section id="courses" class="panel">
+ <h2>Available courses</h2><div class="grid" id="course-list"></div>
+</section>
+<section id="lessons" class="panel">
+ <h2>Lessons and study notes</h2><p class="muted">Select Mark complete after reviewing a lesson.</p><div id="lesson-list"></div>
+</section>
+<section id="quiz" class="panel">
+ <h2>Knowledge check</h2><div class="card">
+  <p><b>1. What is 9 × 6?</b></p>
+  <label><input type="radio" name="q1" value="54" style="width:auto"> 54</label>
+  <label><input type="radio" name="q1" value="56" style="width:auto"> 56</label>
+  <p><b>2. Which gas do plants absorb during photosynthesis?</b></p>
+  <label><input type="radio" name="q2" value="carbon dioxide" style="width:auto"> Carbon dioxide</label>
+  <label><input type="radio" name="q2" value="oxygen" style="width:auto"> Oxygen</label>
+  <p><b>3. Choose the correct sentence.</b></p>
+  <label><input type="radio" name="q3" value="She reads every day." style="width:auto"> She reads every day.</label>
+  <label><input type="radio" name="q3" value="She read every day." style="width:auto"> She read every day.</label>
+  <button class="btn" onclick="submitQuiz()">Submit quiz</button><p id="quiz-result" aria-live="polite"></p>
+ </div>
+</section>
+<section id="progress" class="panel">
+ <h2>My learning progress</h2><div class="card"><h3 id="progress-count">0 of 6 lessons completed</h3><progress id="bar" value="0" max="6" style="width:100%;height:18px"></progress><p id="quiz-score">Quiz attempts: 0</p><button class="btn" onclick="resetProgress()">Reset demo progress</button></div>
+</section>
+<div class="card">
+ <h3>About this LMS</h3>
+ <p>Created for Mehboob Online Tuition, University of Azad Jammu and Kashmir, Chella Campus.</p>
+ <p>Email: <a href="mailto:mehboobbukhari895@gmail.com">mehboobbukhari895@gmail.com</a></p>
+ <p class="muted">Demo LMS: progress is stored only in this browser on this device. It does not create real accounts or send data to a teacher.</p>
+</div>
+</main>
+<footer>© Mehboob Online Tuition • Personal Learning Management System</footer>
+<script>
+const subjects=[
+ ["Mathematics","Fractions and basic arithmetic","A fraction represents part of a whole. For example, 1/2 means one of two equal parts.","What is 1/2 + 1/2?","1"],
+ ["Science","Plants and photosynthesis","Plants use light energy, water and carbon dioxide to make food. Oxygen is released in the process.","Which gas do plants absorb?","2"],
+ ["Islamiyat","Good character and honesty","Honesty, kindness, respect and helping others are important values in everyday life.","Name one example of honesty.","3"],
+ ["English","Simple present tense","Use the simple present tense for habits and facts: She reads every day.","Choose: She ___ every day.","4"],
+ ["Pakistan Studies","Provinces of Pakistan","Pakistan has four provinces: Punjab, Sindh, Khyber Pakhtunkhwa and Balochistan.","How many provinces does Pakistan have?","5"],
+ ["Social Studies","Community and citizenship","Communities are groups of people who live, work or learn together. Good citizens respect others and shared spaces.","Give one responsibility of a good citizen.","6"]
+];
+let completed=JSON.parse(localStorage.getItem("mot_completed")||"[]");
+let attempts=Number(localStorage.getItem("mot_attempts")||0);
+function showTab(id,btn){document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("active"));btn.classList.add("active");}
+function login(){let n=document.getElementById("student").value.trim();if(!n){document.getElementById("welcome").textContent="Please enter a display name.";return}localStorage.setItem("mot_student",n);document.getElementById("welcome").textContent="Welcome, "+n+"! Your demo learning area is ready."}
+function render(){
+ document.getElementById("course-list").innerHTML=subjects.map((s,i)=>`<article class="card course"><span class="tag">Course ${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p><p class="muted">${completed.includes(i)?"Completed":"Not completed yet"}</p></article>`).join("");
+ document.getElementById("lesson-list").innerHTML=subjects.map((s,i)=>`<article class="lesson"><h3>${s[0]}: ${s[1]}</h3><p>${s[2]}</p><b>Practice:</b> ${s[3]}<br><button class="btn" onclick="markComplete(${i})">${completed.includes(i)?"Completed ✓":"Mark lesson complete"}</button></article>`).join("");
+ document.getElementById("dash-progress").textContent="Completed lessons: "+completed.length;
+ document.getElementById("progress-count").textContent=completed.length+" of 6 lessons completed";
+ document.getElementById("bar").value=completed.length;
+ document.getElementById("quiz-score").textContent="Quiz attempts: "+attempts;
+}
+function markComplete(i){if(!completed.includes(i)){completed.push(i);localStorage.setItem("mot_completed",JSON.stringify(completed));render()}}
+function submitQuiz(){let a=document.querySelector('input[name="q1"]:checked'),b=document.querySelector('input[name="q2"]:checked'),c=document.querySelector('input[name="q3"]:checked');if(!a||!b||!c){document.getElementById("quiz-result").textContent="Please answer all three questions.";return}let score=(a.value==="54")+(b.value==="carbon dioxide")+(c.value==="She reads every day.");attempts++;localStorage.setItem("mot_attempts",attempts);document.getElementById("quiz-result").textContent="Your score: "+score+"/3. "+(score===3?"Excellent work!":"Review the lessons and try again.");render()}
+function resetProgress(){if(confirm("Reset this browser's demo progress?")){completed=[];attempts=0;localStorage.removeItem("mot_completed");localStorage.removeItem("mot_attempts");render()}}
+render();
+</script>
+</body></html>
